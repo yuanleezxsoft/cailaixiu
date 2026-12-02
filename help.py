@@ -59,7 +59,7 @@ def Launcher():
   cell = ''
   layout = [  [sg.Text('IT', size=(2,1), justification='center', auto_size_text=True, text_color='white'), 
             sg.Button('报修', key='-HELP-', focus=False, size=(4,1))] ]
-  window = sg.Window('才来修', layout,
+  window = sg.Window('宝东信息报修', layout,
                      location=(max_width,100),
                      no_titlebar=True,
                      grab_anywhere=True,
@@ -143,7 +143,7 @@ def Launcher():
             base64_text = ''
           
           layout2= [[sg.Text('报修电话...', auto_size_text=False, justification='center', text_color='black', background_color='white', key='-CALL-')],
-                    [sg.Text('问题简述（电话通不通，都麻烦填一下）')],
+                    [sg.Text('问题简述')],
                     [sg.In(key='-ASK-')],
                     [sg.Text('联系人姓名', text_color='white')], 
                     [sg.In(contact, key='-CONTACT-')],
@@ -186,7 +186,7 @@ def Launcher():
                   if (r['msg'] == '成功'):
                     Ticket.create(tid=r['_id'], body=ask, at=r['at'])
                     
-                    url = "https://cailaixiu.com/v/"+r['nid']+"/"+r['tid']+"/"+r['key']+"/"+str(r['_id'])+"/"+cell+"/"+ask
+                    url = "https://10.107.9.7/v/"+r['nid']+"/"+r['tid']+"/"+r['key']+"/"+str(r['_id'])+"/"+cell+"/"+ask
                     qr_img = qrcode.make(url)
                     out = qr_img.resize((160,160))
                     qr_img_bytes = io.BytesIO()
@@ -194,9 +194,9 @@ def Launcher():
                     qr_data = codecs.encode(qr_img_bytes.getvalue(), 'base64')
 
                     if  cell is '':
-                      sg.popup_auto_close('报修成功。填写手机号可能获取报修奖励！')
+                      sg.popup_auto_close('报修成功！')
                     else:
-                      layout3 = [[sg.Text('手机扫码，获取报修奖励')],
+                      layout3 = [[sg.Text('请拔打30542提醒信息维护人员！')],
                         [sg.Image(data=qr_data)],
                         [sg.Button('关闭',bind_return_key=True,font=('Verdana', 16))]]
                       sg.Window('报修成功', layout3).read(close=True)
